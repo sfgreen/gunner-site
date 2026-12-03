@@ -184,7 +184,7 @@ export default function Predictor() {
         />
       </Head>
 
-      <AppShell campaign="predictor" sticky={<StickyStoreBar title="Your form is the floor." button="Get Step Gunner free" />}>
+      <AppShell campaign="predictor" sticky={<StickyStoreBar title="The weeks after your form are yours." button="Get Step Gunner free" />}>
         <Hero>
           {/* The phone bar appears once there is a range and the header has scrolled away. */}
           <div {...(valid ? { 'data-sticky-start': '' } : {})}>
@@ -277,10 +277,11 @@ export default function Predictor() {
                         </p>
                       </details>
                       <dl className="pd-stats">
-                        <div><dt className="num">80%</dt><dd>beat their last form</dd></div>
-                        <div><dt className="num">+9</dt><dd>median beat</dd></div>
+                        <div><dt className="num">+2</dt><dd>median gap, NBME 16 last</dd></div>
+                        <div><dt className="num">+8</dt><dd>median gap, before NBME 16</dd></div>
                         <div><dt className="num">4.1</dt><dd>avg miss, tested blind</dd></div>
                       </dl>
+                      <p className="fine">Gaps are real score minus last NBME in Reddit self-reported scores (87 with NBME 16 last, 167 before it).</p>
                     </>
                   ) : (
                     <div className="rep-empty">
@@ -343,11 +344,11 @@ export default function Predictor() {
               <BeatPitch
                 id="pd-pitch"
                 kicker="The part you control"
-                title="Your form is the floor. The next three weeks decide the beat."
-                stats={[{ v: '+9', l: 'median beat' }, { v: '+10 to 11', l: 'with 3+ weeks of grind' }]}
+                title="Your last form is a snapshot. The next three weeks are yours."
+                stats={[{ v: '+2', l: 'median, NBME 16 last' }, { v: '+8', l: 'median, before NBME 16' }]}
                 body={<>The gap between a practice form and the real thing is not luck. It is the reps you put in after. Step Gunner runs those weeks: <b>6,000+ Step 2 CK questions</b>, a projection that moves with your accuracy, and a planner that says exactly what your next form needs.</>}
-                fine="Free to start. This predictor stays free either way."
-                note="146 tracked reports. The biggest beats belong to students who kept working."
+                fine="The app is free. This predictor stays free either way."
+                note="Real score minus last NBME, from Reddit self-reported scores: 87 with NBME 16 as the last form, 167 from before it came out. 61% of the NBME 16 group scored above it."
               />
             </div>
           </div>

@@ -139,7 +139,7 @@ export default function Readiness({ og }: { og: OG }) {
       <AppShell
         campaign="readiness"
        
-        sticky={<ToolStickyBar title="Your forms are the floor." button="Get Step Gunner free" ct={CT} params={SRC} />}
+        sticky={<ToolStickyBar title="The weeks after your forms are yours." button="Get Step Gunner free" ct={CT} params={SRC} />}
       >
         <Hero>
           {/* The phone bar appears once a range exists and the header has scrolled away. */}
@@ -310,11 +310,11 @@ export default function Readiness({ og }: { og: OG }) {
               <BeatPitch
                 id="ry-pitch"
                 kicker="The part you control"
-                title="Your forms are the floor. The next weeks decide the beat."
-                stats={[{ v: '+9', l: 'median beat' }, { v: '+10 to 11', l: 'with 3+ weeks of grind' }]}
+                title="Your forms are a snapshot. The weeks left are yours."
+                stats={[{ v: '+2', l: 'median, NBME 16 last' }, { v: '+8', l: 'median, before NBME 16' }]}
                 body="The gap between practice forms and the real thing is not luck. It is the reps you put in after. Step Gunner runs those weeks: 6,000+ Step 2 CK questions, a projection that moves with your accuracy, and a planner that says exactly what your next form needs."
-                fine="Free to start. This calculator stays free either way."
-                note="146 tracked reports. The biggest beats belong to students who kept working."
+                fine="The app is free. This calculator stays free either way."
+                note="Real score minus last NBME, from Reddit self-reported scores: 87 with NBME 16 as the last form, 167 from before it came out. 61% of the NBME 16 group scored above it."
                 ct={CT}
                 params={SRC}
                 end
