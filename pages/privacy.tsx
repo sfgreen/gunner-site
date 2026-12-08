@@ -4,7 +4,7 @@ export default function Privacy() {
   return (
     <DocLayout
       title="Privacy Policy"
-      subtitle="Step Gunner by Rezumab LLC · Effective November 24, 2026"
+      subtitle="Step Gunner by Rezumab LLC · Effective December 7, 2026"
       metaTitle="Privacy Policy | Step Gunner | Rezumab LLC"
       metaDesc="Privacy Policy for Step Gunner by Rezumab LLC. Your study data stays on your device."
     >
@@ -77,6 +77,15 @@ export default function Privacy() {
         <li><strong>Removing it:</strong> disconnect the laptop or clear your UWorld list in Settings, remove the extension, or delete your account; each removes what it stored.</li>
       </ul>
       <p>Step Gunner is not affiliated with, endorsed by or sponsored by UWorld.</p>
+
+      <h2>Step Gunner in ChatGPT, and saved notes</h2>
+      <p>The Step Gunner app in ChatGPT answers score, percentile and next-step questions from data built into it. It does not sign you in, see any Step Gunner account, or receive your chat. It only receives what ChatGPT sends when one of its tools runs.</p>
+      <p>When you ask ChatGPT to save an explanation to Step Gunner, it sends us the title, the subject, your question and the explanation, as ChatGPT wrote them. We store them as a note at a link of the form stepgunner.com/g/&lt;code&gt; and count the Step Gunner questions on its topics.</p>
+      <ul>
+        <li><strong>Who can see it:</strong> anyone who has the link. The link is not listed or shown to search engines, and the code in it cannot practically be guessed. Do not save anything you would not want someone with the link to read.</li>
+        <li><strong>Not tied to you:</strong> a saved note carries no name, email or account, so we cannot find your notes for you. Keep the link.</li>
+        <li><strong>How long:</strong> one year from the save, then it is deleted. Anyone with the link can delete it sooner with Delete this note on the page.</li>
+      </ul>
 
       <h2>Third-Party Services</h2>
       <p>The App uses the following third-party services:</p>
