@@ -258,6 +258,9 @@ export default function SavedGap({ gap, id }: Props) {
         .mk .gp-note-body { display: grid; gap: 12px; font-size: 16px; line-height: 1.6; color: var(--ink); min-width: 0; }
         .mk .gp-note-body p, .mk .gp-note-body li { overflow-wrap: anywhere; }
         .mk .gp-note-body ul, .mk .gp-note-body ol { padding-left: 22px; display: grid; gap: 4px; }
+        .mk .gp-note-body ul { list-style: disc; }
+        .mk .gp-note-body ol { list-style: decimal; }
+        .mk .gp-note-body li::marker { color: var(--ink-2); }
         .mk .gp-note-body .gp-h { font-size: 18px; font-weight: 700; margin-top: 4px; }
         .mk .gp-note-body blockquote { border-left: 3px solid var(--line); padding-left: 12px; color: var(--ink-2); }
         .mk .gp-note-body code { font-family: var(--f-mono); font-size: 14px; }
