@@ -35,6 +35,19 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    // The UWorld Companion's "Open UWorld" button (extension 1.0.1, gunner BUGLOG 122). Every
+    // link inside the extension points here, so where it lands is a site deploy, not a Chrome
+    // Web Store review. A bare apps.uworld.com/ is a 403; UWorld's account page has the QBank
+    // Launch button. Temporary (307), so browsers do not cache it.
+    return [
+      {
+        source: '/go/uworld',
+        destination: 'https://www.uworld.com/account/app/authenticate',
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     // Allow /embed to be framed by any origin (it is a public, shareable widget).
     // frame-ancestors * opts in; we deliberately do NOT set X-Frame-Options here,
