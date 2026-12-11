@@ -2,13 +2,22 @@ import type { GetServerSideProps } from 'next';
 import { allGuideSlugs } from '../lib/guides';
 import { allFormSlugs } from '../lib/forms';
 import { sitemapPathways } from '../lib/pathways/data';
+import LASTMOD from '../data/sitemap_lastmod.json';
 
 // The site's XML sitemap, generated on request so new clerkship guides appear the
 // moment they are registered in lib/guides/index.ts (no build step to remember).
 const BASE = 'https://stepgunner.com';
 
+// lastmod is each page's last real content change, computed from git history by
+// scripts/update_sitemap_lastmod.py into data/sitemap_lastmod.json (Vercel builds from a
+// shallow clone, so git cannot run here). Never stamp a date that is not in that file:
+// Google ignores lastmod site-wide once it sees fake ones. A path missing from the file
+// gets no lastmod, and scripts/seo_verify.py fails on it.
+const LASTMOD_BY_PATH: Record<string, string> = LASTMOD.lastmod;
+
 function urlNode(loc: string, changefreq: string, priority: string): string {
-  return `  <url><loc>${BASE}${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  const lastmod = LASTMOD_BY_PATH[loc];
+  return `  <url><loc>${BASE}${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {

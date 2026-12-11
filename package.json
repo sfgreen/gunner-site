@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "verify:seo": "python3 scripts/seo_verify.py",
+    "sitemap:lastmod": "python3 -I scripts/update_sitemap_lastmod.py",
     "sync:pathways": "node scripts/sync_pathways.mjs",
     "og:cards": "node scripts/og_cards.mjs",
     "test:calcs": "node --test scripts/test_pathway_calcs.mjs",

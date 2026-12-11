@@ -17,6 +17,7 @@ gets ignored, so the split is the point.
 """
 
 import argparse
+import datetime
 import html as htmllib
 import json
 import os
@@ -107,7 +108,32 @@ def sitemap_urls(base):
     locs = re.findall(r"<loc>\s*(.*?)\s*</loc>", body, re.I | re.S)
     if not locs:
         sys.exit(f"FATAL: {url} parsed but contains no <loc> entries.")
-    return locs
+    return locs, sitemap_lastmod_fails(body)
+
+
+def sitemap_lastmod_fails(body):
+    """Every <url> needs a real <lastmod>. Google drops lastmod site-wide once it sees fake
+    dates, so a missing, malformed or future date fails, and so does one date on every entry
+    (the signature of a build-time stamp). Dates come from scripts/update_sitemap_lastmod.py."""
+    fails, dates = [], []
+    today = datetime.date.today() + datetime.timedelta(days=1)  # slack for timezone
+    for block in re.findall(r"<url>(.*?)</url>", body, re.I | re.S):
+        loc = re.search(r"<loc>\s*(.*?)\s*</loc>", block, re.I | re.S).group(1)
+        m = re.search(r"<lastmod>\s*(.*?)\s*</lastmod>", block, re.I | re.S)
+        if not m:
+            fails.append(f"sitemap entry without <lastmod>: {loc}")
+            continue
+        try:
+            d = datetime.date.fromisoformat(m.group(1)[:10])
+        except ValueError:
+            fails.append(f"sitemap entry with unparseable <lastmod> {m.group(1)!r}: {loc}")
+            continue
+        if d > today:
+            fails.append(f"sitemap entry with a future <lastmod> {m.group(1)}: {loc}")
+        dates.append(d)
+    if len(dates) > 10 and len(set(dates)) == 1:
+        fails.append(f"every sitemap entry carries the same <lastmod> ({dates[0]}): looks stamped, not true")
+    return fails
 
 
 def check_page(url, base, static_dirs=frozenset()):
@@ -317,7 +343,7 @@ def main():
     args = parser.parse_args()
     base = args.base.rstrip("/")
 
-    urls = sitemap_urls(base)
+    urls, lastmod_fails = sitemap_urls(base)
     if base != DEFAULT_BASE:
         urls = [urljoin(base, urlparse(u).path) for u in urls]
 
@@ -344,7 +370,7 @@ def main():
             print(f"          warn:  {warn}")
 
     listed = {(urlparse(u).path or "/").rstrip("/") for u in urls}
-    site_fails = check_sitemap_coverage(repo_root, listed) + check_cannibalization(facts)
+    site_fails = check_sitemap_coverage(repo_root, listed) + check_cannibalization(facts) + lastmod_fails
     if site_fails:
         print("\nSite-wide:")
         for fail in site_fails:
