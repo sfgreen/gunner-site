@@ -96,7 +96,7 @@
     "/step-2-ck-percentiles": "pages/step-2-ck-percentiles.tsx",
     "/step-2-score-by-specialty": "lib/readiness.ts",
     "/step-2-score-explained": "pages/step-2-score-explained.tsx",
-    "/step-2-score-predictor": "lib/readiness.ts",
+    "/step-2-score-predictor": "pages/step-2-score-predictor.tsx",
     "/step-2-score-predictor/nbme-10": "lib/readiness.ts",
     "/step-2-score-predictor/nbme-11": "lib/readiness.ts",
     "/step-2-score-predictor/nbme-12": "lib/readiness.ts",
