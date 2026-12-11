@@ -51,7 +51,7 @@
     "/wards/soap-note": "2026-12-11"
   },
   "source": {
-    "/": "pages/index.tsx",
+    "/": "lib/wards",
     "/chiefs": "pages/chiefs/index.tsx",
     "/data/nbme-step2": "pages/data/nbme-step2.tsx",
     "/free120": "public/free120",
