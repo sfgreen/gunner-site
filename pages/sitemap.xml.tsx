@@ -32,6 +32,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     urlNode('/research/most-missed-step-2-ck-topics', 'monthly', '0.9'),
     urlNode('/step-2-score-by-specialty', 'monthly', '0.9'),
     urlNode('/step-2-ck-percentiles', 'monthly', '0.9'),
+    urlNode('/step-2-score-explained', 'monthly', '0.9'),
     urlNode('/step-2-ck-emergency-medicine', 'monthly', '0.9'),
     urlNode('/readiness/methodology', 'monthly', '0.7'),
     // The Free 120 interfaces are static pages under public/, so they are easy to
