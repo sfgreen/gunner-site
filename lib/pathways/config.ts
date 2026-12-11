@@ -50,7 +50,7 @@ export function articleSlot(loc: StoreLoc, live: boolean, ctx: { count: number; 
         return {
           kicker: 'Practice the next best step',
           heading: 'Reading an algorithm is not the same as answering one.',
-          body: 'Step Gunner drills the next best step case by case, walks each management chain one decision at a time, and brings back the steps you miss until they stick. Free to start.',
+          body: 'Step Gunner drills the next best step case by case, walks each management chain one decision at a time, and brings back the steps you miss until they stick. Free on iPhone and iPad.',
           button: 'Get Step Gunner free',
         };
       case 'toc':
@@ -65,7 +65,7 @@ export function articleSlot(loc: StoreLoc, live: boolean, ctx: { count: number; 
       case 'case':
         return { button: 'Practice the next best step' };
       case 'sticky':
-        return { heading: 'Practice the next best step', body: 'Free to start on iPhone', button: 'Get it free' };
+        return { heading: 'Practice the next best step', body: 'Free on iPhone and iPad', button: 'Get it free' };
     }
   }
   switch (loc) {
@@ -82,13 +82,13 @@ export function articleSlot(loc: StoreLoc, live: boolean, ctx: { count: number; 
       return {
         kicker: 'Step Gunner',
         heading: `${ctx.count} ED pathways. Every dose cited.`,
-        body: 'Chest pain to the febrile infant, each one branching, searchable and playable. Free to start.',
+        body: 'Chest pain to the febrile infant, each one branching, searchable and playable. Free on iPhone and iPad.',
         button: 'Get Step Gunner free',
       };
     case 'case':
       return { button: 'Play this patient in the app' };
     case 'sticky':
-      return { heading: `${ctx.short}, fork by fork, in Step Gunner`, body: 'Free to start on iPhone', button: 'Get it free' };
+      return { heading: `${ctx.short}, fork by fork, in Step Gunner`, body: 'Free on iPhone and iPad', button: 'Get it free' };
   }
   return { button: 'Get Step Gunner free' };
 }
@@ -97,20 +97,20 @@ export function articleSlot(loc: StoreLoc, live: boolean, ctx: { count: number; 
 export function hubSlot(loc: 'inline' | 'end' | 'sticky', live: boolean): SlotCopy {
   if (loc === 'inline') {
     return live
-      ? { kicker: 'Step Gunner', heading: 'Every pathway here, in your pocket.', body: 'Searchable between patients and playable as cases. Free to start.', button: 'Get Step Gunner free' }
+      ? { kicker: 'Step Gunner', heading: 'Every pathway here, in your pocket.', body: 'Searchable between patients and playable as cases. Free on iPhone and iPad.', button: 'Get Step Gunner free' }
       : {
           kicker: 'Practice the next best step',
           heading: 'Reading an algorithm is not the same as answering one.',
-          body: 'Step Gunner drills the next best step case by case and brings back the steps you miss with spaced repetition until they stick. Free to start.',
+          body: 'Step Gunner drills the next best step case by case and brings back the steps you miss with spaced repetition until they stick. Free on iPhone and iPad.',
           button: 'Get Step Gunner free',
         };
   }
   if (loc === 'end') {
     return live
-      ? { heading: 'Walk the forks until they are automatic.', body: 'Free to start. The pathways stay free to read here.', button: 'Get Step Gunner free' }
-      : { kicker: 'Practice the next best step', heading: 'Drill the next best step until it is automatic.', body: 'Free to start. The pathways stay free to read here.', button: 'Get Step Gunner free' };
+      ? { heading: 'Walk the forks until they are automatic.', body: 'Free on iPhone and iPad. The pathways stay free to read here.', button: 'Get Step Gunner free' }
+      : { kicker: 'Practice the next best step', heading: 'Drill the next best step until it is automatic.', body: 'Free on iPhone and iPad. The pathways stay free to read here.', button: 'Get Step Gunner free' };
   }
   return live
-    ? { heading: 'Every ED pathway, in Step Gunner', body: 'Free to start on iPhone', button: 'Get it free' }
-    : { heading: 'Practice the next best step', body: 'Free to start on iPhone', button: 'Get it free' };
+    ? { heading: 'Every ED pathway, in Step Gunner', body: 'Free on iPhone and iPad', button: 'Get it free' }
+    : { heading: 'Practice the next best step', body: 'Free on iPhone and iPad', button: 'Get it free' };
 }

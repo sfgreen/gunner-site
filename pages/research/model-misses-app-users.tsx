@@ -86,7 +86,7 @@ export default function ModelMissesAppUsers() {
             placement="top"
             kicker="The same model, misses included"
             title="See your projection next to its own track record."
-            body="Step Gunner shows this projection under a readiness gauge, with the last ten real outcomes and how many forms each of those students had on the same screen. For the hours between forms: Next Best Step drills, CK Gold questions and LFX. Free to start."
+            body="Step Gunner shows this projection under a readiness gauge, with the last ten real outcomes and how many forms each of those students had on the same screen. For the hours between forms: Next Best Step drills, CK Gold questions and LFX. Free on iPhone and iPad."
             primary={{ store: true, loc: 'top', label: 'Get Step Gunner free' }}
             secondary={{ href: '/readiness', label: 'Or use the web calculator', onClick: () => track('cta_predictor', { surface: CAMPAIGN, location: 'pitch_top' }) }}
             trust="Data pulled October 22, 2026. Every app number on this page is an aggregate of at least 10 students."
@@ -197,7 +197,7 @@ export default function ModelMissesAppUsers() {
             <Pitch
               kicker="Where your projection stands"
               title="Enter every form, including the bad ones."
-              body="The app keeps your forms, your projection and the model's own record together, and the record updates every Monday. Between forms it is built for the daily work: Next Best Step drills, CK Gold questions and LFX. Free to start."
+              body="The app keeps your forms, your projection and the model's own record together, and the record updates every Monday. Between forms it is built for the daily work: Next Best Step drills, CK Gold questions and LFX. Free on iPhone and iPad."
               primary={{ store: true, loc: 'mid', label: 'Get Step Gunner free' }}
               secondary={{ href: '/readiness/methodology', label: 'Read the methodology', onClick: () => track('cta_methodology', { surface: CAMPAIGN, location: 'pitch_mid' }) }}
             />

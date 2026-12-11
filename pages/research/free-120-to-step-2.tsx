@@ -140,7 +140,7 @@ export default function FreeOneTwenty() {
             <Pitch
               kicker="While the number can still move"
               title="Three to four weeks out is the window this article is really about."
-              body="Step Gunner is built for the part that happens between practice forms: a daily case, spaced repetition that brings your misses back until they stick, and a readiness range that updates as you add each score. Free to start."
+              body="Step Gunner is built for the part that happens between practice forms: a daily case, spaced repetition that brings your misses back until they stick, and a readiness range that updates as you add each score. Free on iPhone and iPad."
               primary={{ store: true, loc: 'mid', label: 'Get Step Gunner free' }}
               secondary={{ href: '/free120', label: 'Sit the Free 120 timed', onClick: () => track('cta_free120', { surface: CAMPAIGN, location: 'pitch_mid' }) }}
             />

@@ -89,7 +89,7 @@ export default function Research({ record }: { record: Record }) {
             placement="top"
             kicker="The same model, with its record attached"
             title="Run your forms through it, then watch how it does on real students every Monday."
-            body="The app carries this projection under a readiness gauge, keeps the track record on the same screen, and lets you add a form in ten seconds. Free to start."
+            body="The app carries this projection under a readiness gauge, keeps the track record on the same screen, and lets you add a form in ten seconds. Free on iPhone and iPad."
             primary={{ store: true, loc: 'top', label: 'Get Step Gunner free' }}
             secondary={{ href: '/readiness', label: 'Or use the web calculator', onClick: () => track('cta_predictor', { surface: CAMPAIGN, location: 'pitch_top' }) }}
             trust={<>{forum ? `${forum.inside} of ${forum.n}` : '32 of 40'} r/step2 posters it never trained on landed inside their range. The misses are on this page too.</>}

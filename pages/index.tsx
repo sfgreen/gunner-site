@@ -8,11 +8,14 @@
 import type { GetServerSideProps } from 'next';
 import WardsPage from '../components/WardsPage';
 import { homeHtml } from '../lib/wards/render';
+import { publishedEntries } from '../lib/pathways/data';
+
+type HomePathway = { slug: string; title: string; world: string };
 
 const TRACK_RECORD_URL = 'https://us-central1-stepgunner-79ae7.cloudfunctions.net/track_record_json';
 const WITHIN7_FALLBACK = 80;
 
-export default function Home({ within7 }: { within7: number }) {
+export default function Home({ within7, pathways }: { within7: number; pathways: HomePathway[] }) {
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Step Gunner',
     operatingSystem: 'iOS', applicationCategory: 'EducationalApplication',
@@ -23,7 +26,7 @@ export default function Home({ within7 }: { within7: number }) {
   return (
     <WardsPage
       page="home"
-      html={homeHtml({ within7 })}
+      html={homeHtml({ within7, pathways })}
       mountOpts={{ referral: true }}
       head={{
         title: 'Step Gunner | Shelf exams and Step 2 CK, built for the 270',
@@ -48,5 +51,9 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   } catch {
     within7 = WITHIN7_FALLBACK;
   }
-  return { props: { within7 } };
+  // Live articles only (published or signed off), the same gate as the sitemap.
+  const pathways: HomePathway[] = publishedEntries()
+    .filter((e) => e.live)
+    .map((e) => ({ slug: e.slug, title: e.pathway.title, world: e.pathway.world }));
+  return { props: { within7, pathways } };
 };

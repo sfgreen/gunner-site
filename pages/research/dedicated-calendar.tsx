@@ -143,7 +143,7 @@ export default function DedicatedCalendar() {
             <Pitch
               kicker="The part between the forms"
               title="Six weeks is a long time to study without a system."
-              body="Step Gunner is built for the days between practice tests: a daily case, spaced repetition that brings your misses back until they stick, and a readiness range that moves as you add each score. Free to start."
+              body="Step Gunner is built for the days between practice tests: a daily case, spaced repetition that brings your misses back until they stick, and a readiness range that moves as you add each score. Free on iPhone and iPad."
               primary={{ store: true, loc: 'mid', label: 'Get Step Gunner free' }}
               secondary={{ href: '/research/free-120-to-step-2', label: 'Read the Free 120 post', onClick: () => track('cta_free120_post', { surface: CAMPAIGN }) }}
             />

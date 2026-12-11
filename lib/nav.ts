@@ -7,8 +7,8 @@
 // and no label here promises them in the app (lib/pathways/config PATHWAYS_LIVE).
 import SITE from './wards/site.json';
 
-/** The four top-level sections; `cur` on a page underlines its section. */
-export type Section = 'wards' | 'shelf' | 'step2' | 'research';
+/** The top-level sections; `cur` on a page underlines its section. */
+export type Section = 'wards' | 'shelf' | 'step2' | 'pathways' | 'research';
 
 /** [label, one-line description ('' for none), href] */
 export type NavLink = [string, string, string];
@@ -60,14 +60,15 @@ export const NAV: NavItem[] = [
       ['ED Pathways', 'Each ED presentation, fork by fork', '/pathways'],
     ] },
   ] },
+  { id: 'pathways', label: 'ED pathways', href: '/pathways' },
   { id: 'research', label: 'Research', href: '/research' },
 ];
 
 /** The phone menu: a shorter list, one group per section. [label, href] */
 export const MENU: [string, [string, string][]][] = [
-  ['On the wards', [['ABG interpretation', '/wards/abg-interpretation'], ['SOAP note', '/wards/soap-note'], ['Everything on the wards', '/wards']]],
+  ['On the wards', [['ED pathways', '/pathways'], ['ABG interpretation', '/wards/abg-interpretation'], ['SOAP note', '/wards/soap-note'], ['Everything on the wards', '/wards']]],
   ['Shelf exams', [['Shelf guides by rotation', '/guides']]],
-  ['Step 2', [['Readiness check', '/readiness'], ['Score predictor', '/step-2-score-predictor'], ['Percentiles', '/step-2-ck-percentiles'], ['Score by specialty', '/step-2-score-by-specialty'], ['Study schedule', '/research/dedicated-calendar'], ['Free 120', '/free120'], ['ED study guide', '/step-2-ck-emergency-medicine'], ['ED Pathways', '/pathways']]],
+  ['Step 2', [['Readiness check', '/readiness'], ['Score predictor', '/step-2-score-predictor'], ['Percentiles', '/step-2-ck-percentiles'], ['Score by specialty', '/step-2-score-by-specialty'], ['Study schedule', '/research/dedicated-calendar'], ['Free 120', '/free120'], ['ED study guide', '/step-2-ck-emergency-medicine']]],
   ['Research', [['All research', '/research'], ['NBME to Step 2', '/research/nbme-to-step-2']]],
 ];
 
@@ -86,6 +87,7 @@ export function sectionOf(path: string): Section | undefined {
   if (path.startsWith('/wards')) return 'wards';
   if (path.startsWith('/guides')) return 'shelf';
   if (path.startsWith('/research')) return 'research';
-  if (/^\/(readiness|step-2-|pathways)/.test(path)) return 'step2';
+  if (path.startsWith('/pathways')) return 'pathways';
+  if (/^\/(readiness|step-2-)/.test(path)) return 'step2';
   return undefined;
 }

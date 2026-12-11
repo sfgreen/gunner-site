@@ -624,7 +624,7 @@ export default function EdNextBestStep({ live }: { live: Live }) {
             placement="top"
             kicker="Practice the next best step"
             title="Reading an algorithm is not the same as answering one."
-            body="Step Gunner drills the next best step case by case, walks each management chain one decision at a time, and brings back the steps you miss with spaced repetition until they stick. Free to start."
+            body="Step Gunner drills the next best step case by case, walks each management chain one decision at a time, and brings back the steps you miss with spaced repetition until they stick. Free on iPhone and iPad."
             primary={{ store: true, loc: 'top', label: 'Get Step Gunner free' }}
             secondary={{ href: '/readiness', label: 'Check your Step 2 readiness', onClick: () => track('cta_predictor', { surface: CAMPAIGN, location: 'pitch_top' }) }}
           />

@@ -124,7 +124,7 @@ export default function GetStepGunner({ source, device, topic }: Props) {
                     dangerouslySetInnerHTML={{ __html: qrSvg }} />
                   <div className="gt-qr-c">
                     <p className="gt-card-h">Point your iPhone camera here.</p>
-                    <p className="gt-card-b">It opens Step Gunner in the App Store. Free to start, built for iPhone and iPad.</p>
+                    <p className="gt-card-b">It opens Step Gunner in the App Store. Free, built for iPhone and iPad.</p>
                     <div className="gt-btns">
                       <StoreButton loc="hero" lg ct={campaign}>Open the App Store</StoreButton>
                       <button type="button" className="btn btn-q btn-lg gt-copy-btn" onClick={copy} aria-live="polite">

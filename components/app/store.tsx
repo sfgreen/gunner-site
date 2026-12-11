@@ -70,7 +70,7 @@ export function CtaCard({
           <div className="st"><b>{title}</b>{sub && <span>{sub}</span>}</div>
           <div className="sa">
             <StoreButton loc={loc} ct={ct} params={params}>{button || 'Get Step Gunner free'}</StoreButton>
-            <span className="fine">{fine || `${CARDS} Step 2 CK cards. Free to start on iPhone.`}</span>
+            <span className="fine">{fine || `${CARDS} Step 2 CK cards. Free on iPhone and iPad.`}</span>
           </div>
         </div>
       </div>

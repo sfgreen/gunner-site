@@ -1,6 +1,7 @@
 {
  "locs": [
   "nav",
+    "nav_m",
   "hero",
   "top",
   "result",

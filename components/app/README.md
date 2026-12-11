@@ -97,8 +97,8 @@ Medicine"), `reviewed?` (green check + label), `meta?` (more facts), `disclaimer
 **`Breadcrumb`** `items` (same shape as `crumb`), for a page without an ArticleHeader.
 
 **`CtaCard`** the white card with the blue button. `title`, `sub?` (hidden on phones), `button?`
-(default "Get Step Gunner free"), `fine?` (default "6,000+ Step 2 CK cards. Free to start on
-iPhone."), `loc?` (default `top`), `placement?` (`top` under the header, `inline`), `stickyStart?`.
+(default "Get Step Gunner free"), `fine?` (default "6,000+ Step 2 CK cards. Free on iPhone and
+iPad."), `loc?` (default `top`), `placement?` (`top` under the header, `inline`), `stickyStart?`.
 
 **`DrillCard`** the dark glowing card. `kicker?`, `title`, `body?`, `button?`, `fine?`, `loc?`
 (default `inline`), `stickyStart?`, `id?`.

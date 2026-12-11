@@ -417,7 +417,7 @@ export default function WhichNbme() {
           <Pitch
             kicker="Between forms"
             title="The gap closes when the weak spots do."
-            body="Step Gunner is built for the days between practice tests: CK Gold cards and Next Best Step chains, LFX drills, spaced repetition that brings your misses back until they stick, and a readiness range that moves as you add each score. Free to start."
+            body="Step Gunner is built for the days between practice tests: CK Gold cards and Next Best Step chains, LFX drills, spaced repetition that brings your misses back until they stick, and a readiness range that moves as you add each score. Free on iPhone and iPad."
             primary={{ store: true, loc: 'mid', label: 'Get Step Gunner free' }}
             secondary={{ href: '/research/dedicated-calendar', label: 'When people sit each form', onClick: () => track('cta_calendar_post', { surface: CAMPAIGN }) }}
           />

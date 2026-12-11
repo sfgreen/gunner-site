@@ -309,13 +309,8 @@ export default function SharedQuestion({ q }: Props) {
           background: var(--st-green); color: var(--st-on-green); box-shadow: none; }
         .mk .sq .sq-app .btn:hover { filter: brightness(1.08); }
 
-        /* The nav's Get the app: hidden on phones site-wide, shown on this page. */
-        .mk .sn .sn-cta { display: inline-flex; margin-left: auto; min-height: 36px; padding: 0 12px; font-size: 15px; font-weight: 600;
-          background: transparent; color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
-        .mk .sn .sn-cta:hover { background: var(--card-2); }
-        .mk .sn .sn-cta + .burger { margin-left: 0; }
-        @media (max-width: 359px) { .mk .sn .sn-cta { display: none; } .mk .sn .sn-cta + .burger { margin-left: auto; } }
-        @media (min-width: 960px) { .mk .sn .sn-cta { min-height: 44px; padding: 0 16px; } }
+        /* Phones get the site-wide Get the app in the header (.sn-app); desktop keeps this one. */
+        @media (min-width: 960px) { .mk .sn .sn-cta { min-height: 44px; padding: 0 16px; background: transparent; color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); } }
 
         .mk .sq .sq-why { font-size: 16px; line-height: 1.55; color: var(--st-ink-2); }
         .mk .sq .sq-why p + p { margin-top: 12px; }
