@@ -56,6 +56,7 @@ SITEMAP_EXCLUDED = {
     "/pro/done",  # post-checkout confirmation, noindex
     "/earnings",  # a sharer's own earnings, signed in, noindex
     "/study",     # the signed-in web study desk, noindex
+    "/uworld",    # UWorld Companion page, kept out of the sitemap on purpose (Danny, 12-11)
 }
 
 TITLE_MAX = 65
