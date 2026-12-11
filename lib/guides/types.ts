@@ -164,6 +164,9 @@ export interface GuideData {
   faqSection: SectionHead;
   faqs: Faq[];
 
+  /** ED pathway slugs (/pathways/<slug>) this rotation overlaps, or 'all'. Only live pathways render. */
+  relatedPathways?: string[] | 'all';
+
   /** Closing CTA line. */
   ctaLine: string;
   /** End CTA button to /readiness. */

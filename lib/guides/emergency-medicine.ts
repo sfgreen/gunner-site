@@ -249,6 +249,9 @@ export const emergencyMedicine: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: 'all',
+
   ctaLine: 'Two free things worth doing before the exam, and one for later.',
   endPrimaryLabel: 'Get the free emergency medicine deck',
   endSecondaryLabel: 'Check your readiness, free',

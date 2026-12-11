@@ -234,6 +234,9 @@ export const psychiatry: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: ['agitation', 'overdose'],
+
   ctaLine: 'Two free things worth doing before the shelf, and one for later.',
   endPrimaryLabel: 'Get the free psychiatry deck',
   endSecondaryLabel: 'Check your readiness, free',

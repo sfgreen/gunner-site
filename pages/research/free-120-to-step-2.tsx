@@ -166,6 +166,7 @@ export default function FreeOneTwenty() {
             <p className="prs">The Free 120 is worth more than its reputation. One free exam gets within about six points of your real score, close to what an entire set of paid forms manages, and it adds information on top of them rather than repeating them.</p>
             <p className="prs">And it is almost always taken three days out, where it can only ever be a mood.</p>
             <p className="prs"><strong>Take it early enough that the number still has somewhere to go.</strong></p>
+            <p className="prs">You can sit it in the browser on the <Link href="/free120">Free 120 page</Link>, or on the older <Link href="/free120step2021">2021 form</Link> and <Link href="/free120step2019">2019 form</Link>.</p>
           </Section>
 
           <ChoicePair

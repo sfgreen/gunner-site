@@ -204,6 +204,7 @@ export default function Percentiles() {
             <div className="mk isl">
               <div className="rel">
                 <Link href="/step-2-score-by-specialty"><span className="rt">What score you need for your specialty</span><Icon name="arrow" /></Link>
+                <Link href="/step-2-score-explained"><span className="rt">Your score report, read line by line</span><Icon name="arrow" /></Link>
                 <Link href="/readiness"><span className="rt">Project your score from practice forms</span><Icon name="arrow" /></Link>
                 <Link href="/readiness/methodology"><span className="rt">How the projection is calibrated</span><Icon name="arrow" /></Link>
               </div>

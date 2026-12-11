@@ -262,6 +262,9 @@ export const pediatrics: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: ['peds-breathing', 'peds-fever', 'peds-vomiting'],
+
   ctaLine: 'Two free things worth doing before the shelf, and one for later.',
   endPrimaryLabel: 'Get the free Peds deck',
   endSecondaryLabel: 'Check your readiness, free',

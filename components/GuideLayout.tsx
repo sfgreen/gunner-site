@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Link from 'next/link';
 import type { GuideData } from '../lib/guides/types';
 import AppShell from './app/AppShell';
 import {
@@ -17,7 +18,9 @@ import { CtaCard, EndBand, StickyStoreBar, StoreButton } from './app/store';
 /** "Pediatrics clerkship: the resource stack, and a free shelf tool." accents what follows the colon. */
 const accentOf = (h1: string) => (h1.includes(': ') ? h1.slice(h1.indexOf(': ') + 2) : undefined);
 
-export default function GuideLayout({ guide }: { guide: GuideData }) {
+export type PathwayLink = { slug: string; title: string };
+
+export default function GuideLayout({ guide, pathwayLinks = [] }: { guide: GuideData; pathwayLinks?: PathwayLink[] }) {
   const { meta, author, trust, fit } = guide;
   const canonical = `https://stepgunner.com/guides/${meta.slug}`;
   // "MS4, Texas A&M College of Medicine. Reviewed for accuracy. Updated August 2026."
@@ -209,6 +212,21 @@ export default function GuideLayout({ guide }: { guide: GuideData }) {
           <Section id="faq" n={guide.faqSection.num} title={guide.faqSection.h2} lead={<Rich text={guide.faqSection.intro} />}>
             <Faq items={guide.faqs} />
           </Section>
+
+          {pathwayLinks.length > 0 && (
+            <Section
+              id="pathways"
+              n={String(Number(guide.faqSection.num) + 1).padStart(2, '0')}
+              title="Related pathways"
+              lead={<>The ED next-best-step algorithms this rotation overlaps. Browse all in <Link href="/pathways">ED pathways</Link>.</>}
+            >
+              <ul className="gd-pw">
+                {pathwayLinks.map((p) => (
+                  <li key={p.slug}><Link className="lnk" href={`/pathways/${p.slug}`}>{p.title}</Link></li>
+                ))}
+              </ul>
+            </Section>
+          )}
         </ArticleBody>
 
         <EndBand
@@ -250,6 +268,7 @@ export default function GuideLayout({ guide }: { guide: GuideData }) {
         .mk .gd-q blockquote p { font-weight: 600; color: var(--ink); max-width: 60ch; }
         .mk .gd-q figcaption { margin-top: 8px; }
         .mk .gd-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; padding-top: 24px; box-shadow: inset 0 1px 0 var(--line); }
+        .mk .gd-pw { display: grid; gap: 0 24px; margin-top: 12px; }
         .mk .gd-plan { margin-top: 24px; }
         .mk .gd-pt { font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; }
         .mk .gd-pb { margin-top: 8px; color: var(--ink-2); max-width: 60ch; }
@@ -262,6 +281,7 @@ export default function GuideLayout({ guide }: { guide: GuideData }) {
         @media (min-width: 760px) {
           .mk .gd-res > li { grid-template-columns: 160px minmax(0, 1fr); align-items: start; }
           .mk .gd-res .lbl { padding-top: 6px; }
+          .mk .gd-pw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
       `}</style>
     </>

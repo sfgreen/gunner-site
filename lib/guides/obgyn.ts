@@ -254,6 +254,9 @@ export const obgyn: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: ['pregnancy-bleeding'],
+
   ctaLine: 'Two free things worth doing before the shelf, and one for later.',
   endPrimaryLabel: 'Get the free OB/GYN deck',
   endSecondaryLabel: 'Check your readiness, free',

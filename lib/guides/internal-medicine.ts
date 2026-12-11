@@ -258,6 +258,9 @@ export const internalMedicine: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: ['chest-pain', 'dyspnea', 'palpitations', 'syncope', 'gi-bleed', 'dka-hhs', 'electrolytes', 'sepsis-fever', 'hot-joint', 'leg-swelling', 'hypertensive-emergency'],
+
   ctaLine: 'Two free things worth doing before the shelf, and one for later.',
   endPrimaryLabel: 'Get the free medicine deck',
   endSecondaryLabel: 'Check your readiness, free',

@@ -248,6 +248,9 @@ export const surgery: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: ['abdominal-pain', 'trauma', 'burns', 'scrotal-pain', 'limb-injury', 'gi-bleed'],
+
   ctaLine: 'Two free things worth doing before the shelf, and one for later.',
   endPrimaryLabel: 'Get the free surgery deck',
   endSecondaryLabel: 'Check your readiness, free',

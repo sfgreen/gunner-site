@@ -248,6 +248,9 @@ export const familyMedicine: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: ['chest-pain', 'abdominal-pain', 'headache', 'back-pain', 'rash'],
+
   ctaLine: 'Two free things worth doing before the shelf, and one for later.',
   endPrimaryLabel: 'Get the free family medicine deck',
   endSecondaryLabel: 'Check your readiness, free',

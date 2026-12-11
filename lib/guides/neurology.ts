@@ -245,6 +245,9 @@ export const neurology: GuideData = {
     },
   ],
 
+  /** ED pathways this rotation overlaps; rendered as plain links under the FAQ. */
+  relatedPathways: ['stroke', 'seizure', 'headache', 'altered-mental-status', 'vertigo', 'weakness', 'syncope'],
+
   ctaLine: 'Two free things worth doing before the shelf, and one for later.',
   endPrimaryLabel: 'Get the free neurology deck',
   endSecondaryLabel: 'Check your readiness, free',
