@@ -1,6 +1,7 @@
 import type { GetServerSideProps } from 'next';
 import { allGuideSlugs } from '../lib/guides';
 import { allFormSlugs } from '../lib/forms';
+import { SHELVES } from '../lib/shelf';
 import { sitemapPathways } from '../lib/pathways/data';
 import LASTMOD from '../data/sitemap_lastmod.json';
 
@@ -42,6 +43,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     urlNode('/step-2-score-by-specialty', 'monthly', '0.9'),
     urlNode('/step-2-ck-percentiles', 'monthly', '0.9'),
     urlNode('/step-2-score-explained', 'monthly', '0.9'),
+    urlNode('/shelf-percentiles', 'monthly', '0.9'),
     urlNode('/step-2-ck-emergency-medicine', 'monthly', '0.9'),
     urlNode('/readiness/methodology', 'monthly', '0.7'),
     // The Free 120 interfaces are static pages under public/, so they are easy to
@@ -60,6 +62,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // Per-form conversion pages: the hub owns the broad query, each child owns
   // its own form query, so they do not compete.
   const formPages = allFormSlugs().map((slug) => urlNode(`/step-2-score-predictor/${slug}`, 'monthly', '0.8'));
+  const shelfPages = SHELVES.map((sh) => urlNode(`/shelf-percentiles/${sh.slug}`, 'monthly', '0.8'));
   // ED pathways: every live article (published or signedOff in
   // content/pathway-articles/<slug>.json) and the hub with them. lastmod is the
   // article's own date, the one signal Google reads here.
@@ -70,7 +73,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    [...staticPages, ...guidePages, ...formPages, ...pathwayPages].join('\n') +
+    [...staticPages, ...guidePages, ...formPages, ...shelfPages, ...pathwayPages].join('\n') +
     `\n</urlset>\n`;
 
   res.setHeader('Content-Type', 'application/xml');

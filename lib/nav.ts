@@ -44,6 +44,7 @@ export const NAV: NavItem[] = [
     ] },
   ] },
   { id: 'shelf', label: 'Shelf exams', panel: 'narrow', all: ['/guides', 'Every shelf guide'], groups: [
+    { t: 'Your score', links: [['Shelf percentiles', 'Your NBME shelf score as a percentile', '/shelf-percentiles']] },
     { t: 'By rotation', links: SHELF },
   ] },
   { id: 'step2', label: 'Step 2', panel: 'wide', groups: [
@@ -67,7 +68,7 @@ export const NAV: NavItem[] = [
 /** The phone menu: a shorter list, one group per section. [label, href] */
 export const MENU: [string, [string, string][]][] = [
   ['On the wards', [['ED pathways', '/pathways'], ['ABG interpretation', '/wards/abg-interpretation'], ['SOAP note', '/wards/soap-note'], ['Everything on the wards', '/wards']]],
-  ['Shelf exams', [['Shelf guides by rotation', '/guides']]],
+  ['Shelf exams', [['Shelf percentiles', '/shelf-percentiles'], ['Shelf guides by rotation', '/guides']]],
   ['Step 2', [['Readiness check', '/readiness'], ['Score predictor', '/step-2-score-predictor'], ['Percentiles', '/step-2-ck-percentiles'], ['Score by specialty', '/step-2-score-by-specialty'], ['Study schedule', '/research/dedicated-calendar'], ['Free 120', '/free120'], ['ED study guide', '/step-2-ck-emergency-medicine']]],
   ['Research', [['All research', '/research'], ['NBME to Step 2', '/research/nbme-to-step-2']]],
 ];
@@ -75,7 +76,7 @@ export const MENU: [string, [string, string][]][] = [
 /** Footer columns. A null href is the App Store link, carrying the page's campaign. */
 export const FOOT: [string, [string, string | null][]][] = [
   ['On the wards', [['ABG interpretation', '/wards/abg-interpretation'], ['SOAP note', '/wards/soap-note'], ['Everything on the wards', '/wards']]],
-  ['Shelf exams', [['By rotation', '/guides'], ['Internal medicine', '/guides/internal-medicine'], ['Surgery', '/guides/surgery'], ['Pediatrics', '/guides/pediatrics']]],
+  ['Shelf exams', [['Shelf percentiles', '/shelf-percentiles'], ['By rotation', '/guides'], ['Internal medicine', '/guides/internal-medicine'], ['Surgery', '/guides/surgery'], ['Pediatrics', '/guides/pediatrics']]],
   ['Step 2', [['Readiness check', '/readiness'], ['Score predictor', '/step-2-score-predictor'], ['Percentiles', '/step-2-ck-percentiles'], ['Score by specialty', '/step-2-score-by-specialty'], ['Study schedule', '/research/dedicated-calendar'], ['Free 120', '/free120'], ['ED study guide', '/step-2-ck-emergency-medicine'], ['ED Pathways', '/pathways']]],
   ['Research', [['All research', '/research'], ['NBME to Step 2', '/research/nbme-to-step-2'], ['Free 120 to Step 2', '/research/free-120-to-step-2'], ['How the check works', '/readiness/methodology']]],
   ['App', [['Step Gunner for iPhone', null], ['Chiefs', '/chiefs'], ['Support', '/support']]],
@@ -85,7 +86,7 @@ export const FOOT: [string, [string, string | null][]][] = [
 /** Which section a route belongs to, for the nav underline. */
 export function sectionOf(path: string): Section | undefined {
   if (path.startsWith('/wards')) return 'wards';
-  if (path.startsWith('/guides')) return 'shelf';
+  if (path.startsWith('/guides') || path.startsWith('/shelf-percentiles')) return 'shelf';
   if (path.startsWith('/research')) return 'research';
   if (path.startsWith('/pathways')) return 'pathways';
   if (/^\/(readiness|step-2-)/.test(path)) return 'step2';
