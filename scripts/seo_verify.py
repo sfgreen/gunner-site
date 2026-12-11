@@ -55,6 +55,7 @@ SITEMAP_EXCLUDED = {
     "/pro",       # web checkout, noindex
     "/pro/done",  # post-checkout confirmation, noindex
     "/earnings",  # a sharer's own earnings, signed in, noindex
+    "/study",     # the signed-in web study desk, noindex
 }
 
 TITLE_MAX = 65
