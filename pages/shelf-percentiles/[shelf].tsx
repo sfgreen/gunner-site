@@ -99,11 +99,11 @@ export default function ShelfPercentiles({ slug }: { slug: string }) {
           <W820>
             <ShelfCalc choices={sh.tables} name={sh.name} />
             <Pitch
-              kicker="Step Gunner for iPhone"
-              title={`${sh.short} shelf coming up? The cards are already sorted for the rotation.`}
-              body={`${sh.questions} ${sh.name} cards, one at a time with the reasoning, and the ones you miss come back until they stick. The app is free on iPhone.`}
+              kicker="Step Gunner for iPhone and iPad"
+              title={`Don't just pass the ${sh.short} shelf. Honor it.`}
+              body={`${sh.questions} ${sh.name} cards, sorted for the rotation and explained one at a time. The ones you miss come back until they stick. Free on iPhone and iPad.`}
               primary={{ store: true, loc: 'result', label: 'Get Step Gunner' }}
-              secondary={{ href: sh.guide, label: `How to study for the ${sh.short} shelf`, onClick: () => track('cta_guide', { surface: 'shelf_percentiles', shelf: sh.slug }) }}
+              secondary={{ href: sh.guide, label: `${sh.short} study guide`, onClick: () => track('cta_guide', { surface: 'shelf_percentiles', shelf: sh.slug }) }}
             />
           </W820>
         </Hero>

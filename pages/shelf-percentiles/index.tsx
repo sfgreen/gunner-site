@@ -94,9 +94,9 @@ export default function ShelfHub() {
           <W820>
             <ShelfCalc choices={CHOICES} />
             <Pitch
-              kicker="Step Gunner for iPhone"
-              title="Shelf coming up? Every card is already sorted by rotation."
-              body="Pick the rotation and study only what that shelf tests, one card at a time with the reasoning. The ones you miss come back until they stick. The app is free on iPhone."
+              kicker="Step Gunner for iPhone and iPad"
+              title="Don't just pass the shelf. Honor it."
+              body="Every card sorted by rotation and explained one at a time, so you study only what your shelf tests. The ones you miss come back until they stick. Free on iPhone and iPad."
               primary={{ store: true, loc: 'result', label: 'Get Step Gunner' }}
               secondary={{ href: '/guides', label: 'Shelf study guides', onClick: () => track('cta_guide', { surface: 'shelf_percentiles', shelf: 'hub' }) }}
             />
