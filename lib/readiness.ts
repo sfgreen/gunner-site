@@ -16,7 +16,7 @@ export const PASS = 218; // USMLE Step 2 CK minimum passing score
 // obvious (a 262 does not need to be told it cleared the pass line). ~1.4 residual
 // SD above PASS, ~10th percentile. Below it, the pass-line framing is real signal.
 export const PASS_COMFORT = 230;
-export const MEAN = 250; // US LCME first-taker Step 2 CK mean, 2024-2025 (SD 15)
+export const MEAN = 251; // LCME first-taker Step 2 CK mean, 2025-2026 (SD 15); USMLE Score Interpretation Guidelines, updated 17 Aug 2026
 export const GMIN = 205,
   GMAX = 275; // range-gauge scale
 // Every form a student can enter. APPEND-ONLY: a share link stores each form as its index
@@ -64,12 +64,14 @@ export function correctedScore(form: string, printed: number): number {
   return printed + formOffset(form);
 }
 
-// Step 2 CK percentile norm table (USMLE Score Interpretation Guidelines, Table 2,
-// LCME first-takers July 2022 - June 2025, N=67,934). Linearly interpolated.
+// Step 2 CK percentile norm table (USMLE Score Interpretation Guidelines, Table 2, updated
+// 17 Aug 2026: LCME first-takers July 2023 to June 2026, N=67,824; 280 and above = 100).
+// Linearly interpolated. USMLE replaces this table every August: update NORM_SOURCE too.
 export const NORM: [number, number][] = [
-  [200, 0], [205, 1], [210, 1], [215, 2], [220, 4], [225, 6], [230, 10], [235, 16],
-  [240, 24], [245, 34], [250, 47], [255, 60], [260, 74], [265, 85], [270, 94], [275, 98], [300, 100],
+  [200, 0], [205, 0], [210, 1], [215, 2], [220, 3], [225, 6], [230, 9], [235, 15],
+  [240, 23], [245, 32], [250, 44], [255, 58], [260, 71], [265, 83], [270, 93], [275, 98], [280, 100], [300, 100],
 ];
+export const NORM_SOURCE = 'USMLE Score Interpretation Guidelines (updated 17 Aug 2026), Table 2, LCME first-takers July 2023 to June 2026, N = 67,824';
 
 export function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));

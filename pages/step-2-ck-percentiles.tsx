@@ -4,11 +4,11 @@ import {
   AppShell, ArticleBody, ArticleHeader, Hero, Icon, NumberedSteps, Section, Stage, StatStrip, StoreButton, Table,
 } from '../components/app';
 import { HeroEnd, PageHead, ResearchStyles } from '../components/app/research';
-import { NORM, PASS, MEAN, percentile, ordinal } from '../lib/readiness';
+import { NORM, NORM_SOURCE, PASS, MEAN, percentile, ordinal } from '../lib/readiness';
 
 // The percentile query is high volume and badly served: most pages that rank
 // for it either reprint a stale table or quote 214 as the passing score, which
-// has been 218 since 2022. The norm table below is the published USMLE one,
+// has been 218 since July 2025. The norm table below is the published USMLE one,
 // already the source of truth for /readiness and the app, so this page cannot
 // drift from the tool.
 //
@@ -93,8 +93,8 @@ export default function Percentiles() {
                       about {p}% of them scored at or below you, and about {100 - p!}% scored higher.
                       {n >= PASS
                         ? n >= MEAN
-                          ? ' It is above the national mean of 250.'
-                          : ` It clears the ${PASS} pass line and sits below the 250 mean.`
+                          ? ` It is above the national mean of ${MEAN}.`
+                          : ` It clears the ${PASS} pass line and sits below the ${MEAN} mean.`
                         : ` It is below the ${PASS} passing score.`}
                     </p>
                   )}
@@ -107,7 +107,7 @@ export default function Percentiles() {
         <ArticleBody toc={TOC}>
           <StatStrip items={[
             { value: '218', label: <><span className="rs-sk">Passing score</span>not 214, which is what pages ranking for this still print</> },
-            { value: '250', label: <><span className="rs-sk">National mean</span>so a 250 is the exact middle, not a good score</> },
+            { value: String(MEAN), label: <><span className="rs-sk">National mean</span>so a {MEAN} is the middle, not a good score</> },
             { value: '+27', tone: 'good', label: <><span className="rs-sk">Steepest 10 points</span>percentile bought between 250 and 260, the densest stretch</> },
           ]} />
 
@@ -120,8 +120,8 @@ export default function Percentiles() {
             </p>
             <p className="prs">
               The other number worth fixing in your head: the mean is <b>{MEAN}</b>, with a standard
-              deviation of about 15. So a 250 is not a good score in the sense people mean when they
-              say it, it is the exact middle. That surprises people who have spent months on forums
+              deviation of about 15. So a {MEAN} is not a good score in the sense people mean when they
+              say it, it is the middle. A 250 is now the {ordinal(percentile(250))} percentile. That surprises people who have spent months on forums
               where every posted score starts with a 25.
             </p>
           </Section>
@@ -187,8 +187,7 @@ export default function Percentiles() {
               ])}
             />
             <p className="rs-fine">
-              Source: USMLE Score Interpretation Guidelines, Table 2, LCME first-takers July 2022 to
-              June 2025, N = 67,934. First-takers only, so repeaters and international graduates are
+              Source: {NORM_SOURCE}. First-takers only, so repeaters and international graduates are
               not in this distribution.
             </p>
           </Section>

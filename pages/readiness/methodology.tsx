@@ -17,7 +17,7 @@ import { track, referrerHost } from '../../lib/analytics';
 // The MODEL numbers (slope, delta, tau, pass line, band, norm table) are imported
 // above and rendered from the live model so this page cannot drift from it.
 const SAMPLE_N = 223;          // real paired practice->actual outcomes fit against
-const NORM_N = '67,934';       // LCME first-takers in the USMLE norm table
+const NORM_N = '67,824';       // LCME first-takers in the USMLE norm table (Aug 2026 update)
 const PCT_UWSA_LISTED_LAST = 62;   // % of students who list a UWSA last
 const PCT_UWSA_ACTUALLY_FRESHEST = 36; // % of the time that UWSA is truly their freshest
 

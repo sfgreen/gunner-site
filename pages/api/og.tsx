@@ -80,7 +80,7 @@ function Spark({ core }: { core: CardCore }) {
     if (!fail && MEAN >= lo && MEAN <= hi) {
       shapes.push(<line key={key()} x1={xL} y1={y(MEAN)} x2={xR} y2={y(MEAN)} stroke={C.ref} strokeWidth={2} strokeDasharray="11 8" />);
       // Left edge: the busy region (projection cone, test-day marker) is on the right.
-      labels.push({ x: xL, top: y(MEAN) - 24, text: 'US AVG 250', color: C.dim, size: 16, weight: 700, anchor: 'start' });
+      labels.push({ x: xL, top: y(MEAN) - 24, text: `US AVG ${MEAN}`, color: C.dim, size: 16, weight: 700, anchor: 'start' });
     }
 
     const P = pts.map((p) => ({ x: x(p.days), y: y(p.score) }));
