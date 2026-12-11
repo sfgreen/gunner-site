@@ -10,10 +10,12 @@ import { track, referrerHost } from '../lib/analytics';
 import benchmarks from '../lib/specialty_benchmarks.json';
 import { FORM_PAGES } from '../lib/forms';
 import {
-  AppShell, ArticleBody, ArticleHeader, Callout, EndBand, Faq, Hero, Icon, Section, Stage, StickyStoreBar,
+  AppShell, ArticleBody, ArticleHeader, Callout, EndBand, Faq, Hero, Icon, Section, Stage,
 } from '../components/app';
 import { BeatPitch } from '../components/app/tools/asks';
 import ProNext from '../components/app/ProNext';
+import ProWeb, { PredictorSticky } from '../components/app/ProWeb';
+import { useArm, useDeviceClass, trackArm } from '../lib/abTest';
 
 // /step-2-score-predictor in the app look: the one-form converter in a dark Stage band
 // (inputs beside the answer, like the ABG interpreter), the specialty read under it once
@@ -24,6 +26,13 @@ import ProNext from '../components/app/ProNext';
 // source=predictor as before; the old `pitch` slot reports as `result`, `bridge` as `end`.
 
 const CANONICAL = 'https://stepgunner.com/step-2-score-predictor';
+
+// Who gets which ask after a result (decision: Danny 2026-12-11). iPhone/iPad: the app
+// pitch and ProNext, unchanged. Android: ProWeb only, since the app cannot install there.
+// Laptops: A/B test `predlap`, half today's app asks, half ProWeb. Arms are in event names
+// (lib/abTest.ts): ab_predlap_<arm>_assign | _seen | _store | _pro, and _paid on /pro.
+const AB_TEST = 'predlap';
+const AB_ARMS = ['app', 'web'] as const;
 
 type Spec = { abbr: string; matchedAvg: number; pMatchPct: Record<string, number | null>; nBySeniors: Record<string, number> };
 const SPECIALTIES = benchmarks.specialties as unknown as Record<string, Spec>;
@@ -92,6 +101,23 @@ export default function Predictor() {
   const sp = specialty ? SPECIALTIES[specialty] : null;
   const pct = sp && bk ? sp.pMatchPct[bk] ?? null : null;
   const diff = sp && valid ? mid - sp.matchedAvg : 0;
+
+  const device = useDeviceClass();
+  const arm = useArm(AB_TEST, AB_ARMS, device === 'desktop');
+  const webAsk = device === 'android' || (device === 'desktop' && arm === 'web');
+  // One exposure per page view, the first time a laptop visitor sees a result.
+  const seen = useRef(false);
+  useEffect(() => {
+    if (valid && arm && !seen.current) { seen.current = true; trackArm(AB_TEST, arm, 'seen'); }
+  }, [valid, arm]);
+  // Clicks inside the result asks, either arm: App Store links and /pro links.
+  const onAskClick = (e: { target: EventTarget }) => {
+    if (!arm) return;
+    const a = (e.target as HTMLElement).closest('a');
+    const href = a?.getAttribute('href') || '';
+    if (href.includes('apps.apple.com')) trackArm(AB_TEST, arm, 'store');
+    else if (href.startsWith('/pro')) trackArm(AB_TEST, arm, 'pro');
+  };
 
   const onCompute = (v: string) => {
     setScore(v.replace(/[^0-9]/g, '').slice(0, 3));
@@ -184,7 +210,7 @@ export default function Predictor() {
         />
       </Head>
 
-      <AppShell campaign="predictor" sticky={<StickyStoreBar title="The weeks after your form are yours." button="Get Step Gunner free" />}>
+      <AppShell campaign="predictor" sticky={<PredictorSticky web={device === 'android'} mostLikely={valid ? mid : null} />}>
         <Hero>
           {/* The phone bar appears once there is a range and the header has scrolled away. */}
           <div {...(valid ? { 'data-sticky-start': '' } : {})}>
@@ -293,7 +319,13 @@ export default function Predictor() {
               </div>
             </section>
 
-            {valid && <ProNext mostLikely={mid} location="predictor" forms="this" />}
+            {valid && (
+              <div onClickCapture={onAskClick}>
+                {webAsk && (device === 'android' || device === 'desktop')
+                  ? <ProWeb mostLikely={mid} device={device} />
+                  : <ProNext mostLikely={mid} location="predictor" forms="this" />}
+              </div>
+            )}
 
             {valid && (
               <section className="sheet dark-card pd-spec" aria-labelledby="pd-spec-h">
@@ -340,7 +372,7 @@ export default function Predictor() {
               </section>
             )}
 
-            <div className="pd-ask">
+            {!webAsk && <div className="pd-ask" onClickCapture={onAskClick}>
               <BeatPitch
                 id="pd-pitch"
                 kicker="The part you control"
@@ -350,7 +382,7 @@ export default function Predictor() {
                 fine="The app is free. This predictor stays free either way."
                 note="Real score minus last NBME, from Reddit self-reported scores: 87 with NBME 16 as the last form, 167 from before it came out. 61% of the NBME 16 group scored above it."
               />
-            </div>
+            </div>}
           </div>
         </Stage>
 

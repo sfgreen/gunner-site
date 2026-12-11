@@ -6,6 +6,7 @@ import ProSignIn, { APPLE_ON } from '../components/ProSignIn';
 import ProStyles from '../components/ProStyles';
 import ProVideo from '../components/ProVideo';
 import { track } from '../lib/analytics';
+import { savedArm, trackArm } from '../lib/abTest';
 import { api, fmtDate, useWebAccount } from '../lib/webAccount';
 import { gaClientId } from '../lib/journey';
 
@@ -119,6 +120,8 @@ export default function ProPage() {
       if (s && s.source === 'web') {
         setPaid('on');
         track('pro_web_paid', { plan: s.plan || '' });
+        // Laptop visitors assigned in the predictor A/B (lib/abTest.ts), counted by assignment.
+        trackArm('predlap', savedArm('predlap'), 'paid', { plan: s.plan || '' });
         return;
       }
       n += 1;
